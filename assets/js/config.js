@@ -20,14 +20,14 @@ window.WIXON_CONFIG = {
     phoneE164: "+919117727282",
 
     email: "support@wixonstudy.org",
-    address: "Noida, Uttar Pradesh, India",
+    address: "Didarganj, Patna City, Bihar, India",
     // Website row is hidden while this is empty. Set both lines once a real
     // domain points at the site, e.g. "wixonstudy.org" + "https://wixonstudy.org".
     websiteDisplay: "",
     websiteHref: "",
 
     // Full address for the Google map embed. Empty = map stays a placeholder.
-    mapQuery: "Noida, Uttar Pradesh, India"
+    mapQuery: "Didarganj, Patna City, Bihar, India"
   },
 
   // Leave a value empty and that icon is not rendered at all.
