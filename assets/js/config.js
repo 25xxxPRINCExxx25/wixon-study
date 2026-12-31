@@ -5,28 +5,27 @@
    website or WhatsApp link reads from here, plus the enquiry form's
    send buttons and the Google map.
 
-   Fill these in, then set configured:true. Until then the site shows
-   the bracketed placeholders from the brief and the form tells the
-   visitor plainly that the enquiry has not been sent.
+   Address is city-level only for now: no street line or PIN has been
+   given, so the map centres on the city instead of a building.
    ------------------------------------------------------------------ */
 window.WIXON_CONFIG = {
   siteUrl: "https://25xxxprincexxx25.github.io/wixon-study",
 
   contact: {
-    configured: false,
+    configured: true,
 
-    phoneDisplay: "[Contact Number]",
+    phoneDisplay: "+91 91177 27282",
     // Digits only with country code, e.g. "+919876543210".
     // Required for the WhatsApp button and the form's WhatsApp handoff.
-    phoneE164: "",
+    phoneE164: "+919117727282",
 
-    email: "[Official Email]",
-    address: "[Institute Address]",
-    websiteDisplay: "[Website URL]",
-    websiteHref: "",
+    email: "support@wixonstudy.org",
+    address: "Noida, Uttar Pradesh, India",
+    websiteDisplay: "25xxxprincexxx25.github.io/wixon-study",
+    websiteHref: "https://25xxxprincexxx25.github.io/wixon-study/",
 
     // Full address for the Google map embed. Empty = map stays a placeholder.
-    mapQuery: ""
+    mapQuery: "Noida, Uttar Pradesh, India"
   },
 
   // Leave a value empty and that icon is not rendered at all.
