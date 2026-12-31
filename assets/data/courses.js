@@ -13,6 +13,10 @@ window.WIXON_SCHOOLS = [
     navName: "Computer & Technology",
     image: "school-01",
     desc: "Computer basics, MS Office, Excel, Tally, IT fundamentals and office automation.",
+    certification: {
+      title: "Certification Course in Computer & Technology",
+      summary: "Covers computer fundamentals, MS Word, Excel and PowerPoint, advanced Excel, internet and email, Tally and computerised accounting, data entry and office management, and professional documentation and reporting, practised on the software offices actually use."
+    },
     courses: [
       "Basic Computer Fundamentals",
       "MS Word, MS Excel and PowerPoint",
@@ -31,6 +35,10 @@ window.WIXON_SCHOOLS = [
     navName: "Taxation & Finance",
     image: "school-02",
     desc: "Income tax, GST, TDS, accounting, payroll and financial compliance.",
+    certification: {
+      title: "Certification Course in Taxation & Finance",
+      summary: "Covers income tax fundamentals, PAN and TAN processes, individual and business ITR filing, tax computation, TDS and TCS, GST registration and return filing, input tax credit, reconciliation, e-invoicing and e-way bill, and practical tax compliance."
+    },
     courses: [
       "Income Tax Fundamentals",
       "PAN and TAN Related Processes",
@@ -53,6 +61,10 @@ window.WIXON_SCHOOLS = [
     navName: "Web & Digital Technology",
     image: "school-03",
     desc: "Web development, WordPress, e-commerce, SEO and digital marketing.",
+    certification: {
+      title: "Certification Course in Web & Digital Technology",
+      summary: "Covers website development fundamentals, WordPress, HTML, CSS and JavaScript, e-commerce site management, domain and hosting, search engine optimisation, social media marketing, Google Ads, Facebook and Instagram marketing, content creation and lead generation."
+    },
     courses: [
       "Website Development Fundamentals",
       "WordPress Website Development",
@@ -74,6 +86,10 @@ window.WIXON_SCHOOLS = [
     navName: "Procurement & Supply Chain",
     image: "school-04",
     desc: "Sourcing, vendor management, purchasing, inventory, logistics and tender management.",
+    certification: {
+      title: "Certification Course in Logistics & Supply Chain",
+      summary: "Covers the full procurement cycle: sourcing and vendor identification, supplier management, requests for quotation and comparative statements, purchase orders, negotiation and cost analysis, inventory and logistics, tenders, vendor documentation, and import and export."
+    },
     courses: [
       "Procurement Fundamentals",
       "Vendor Identification and Development",
@@ -96,6 +112,10 @@ window.WIXON_SCHOOLS = [
     navName: "Business & Management",
     image: "school-05",
     desc: "Entrepreneurship, HR, payroll, administration and business operations.",
+    certification: {
+      title: "Certification Course in Business & Management",
+      summary: "Covers business management fundamentals, entrepreneurship development, business communication, office administration, HR and payroll management, financial management, business documentation, project management, business development and startup planning."
+    },
     courses: [
       "Business Management Fundamentals",
       "Entrepreneurship Development",
@@ -116,6 +136,10 @@ window.WIXON_SCHOOLS = [
     navName: "Professional Development",
     image: "school-06",
     desc: "Communication, interview preparation, workplace skills and career development.",
+    certification: {
+      title: "Certification Course in Professional Development",
+      summary: "Covers professional communication, interview preparation, workplace skills, career development, presentation skills, professional etiquette, personality development, and resume and interview preparation."
+    },
     courses: [
       "Professional Communication",
       "Interview Preparation",
