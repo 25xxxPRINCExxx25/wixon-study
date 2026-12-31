@@ -509,7 +509,7 @@ body.no-scroll{overflow:hidden}
 }
 @media (max-width:900px){
   :root{--header-h:64px}
-  .site-header{background:rgba(255,255,255,.96)}
+  .site-header,.site-header.is-scrolled{background:#fff}
   .nav{display:none}
   .menu-btn{display:flex}
   .header-cta .btn{display:none}
