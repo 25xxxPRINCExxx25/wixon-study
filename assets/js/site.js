@@ -182,7 +182,7 @@
       if (school.certification) {
         var c = document.createElement("option");
         c.value = school.certification.title;
-        c.textContent = school.certification.title + " (6 months, certificate)";
+        c.textContent = "Certification Course (6 months)";
         if (selected && selected === school.certification.title) c.selected = true;
         courseSel.appendChild(c);
       }
