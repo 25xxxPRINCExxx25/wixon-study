@@ -506,6 +506,7 @@ body.no-scroll{overflow:hidden}
 }
 @media (max-width:900px){
   :root{--header-h:70px}
+  .site-header{background:rgba(5,5,5,.94);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom-color:var(--line)}
   .nav{display:none}
   .menu-btn{display:flex}
   .header-cta .btn{display:none}
