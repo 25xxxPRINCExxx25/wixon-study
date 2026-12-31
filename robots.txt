@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://25xxxprincexxx25.github.io/wixon-study/sitemap.xml
