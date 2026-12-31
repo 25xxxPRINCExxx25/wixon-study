@@ -254,6 +254,20 @@ body.no-scroll{overflow:hidden}
 .programme-card__cta{margin-top:20px}
 .course-list-label{margin-top:28px;color:var(--faint);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
 
+.career-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(24px,3.4vw,54px);align-items:start}
+.career-do{grid-column:1/span 7}
+.career-do h3,.career-roles h3{font-family:var(--font-body);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.career-do ul{margin-top:14px;border-top:1px solid var(--line)}
+.career-do li{padding:16px 0;border-bottom:1px solid var(--line)}
+.career-do li b{display:block;font-family:var(--font-head);font-size:1rem;font-weight:600;letter-spacing:-.02em;margin-bottom:5px}
+.career-do li p{color:#4B5158;font-size:.92rem;line-height:1.65;max-width:56ch}
+.career-roles{grid-column:9/span 4;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,2.4vw,26px)}
+.career-roles ul{margin-top:14px;display:grid;gap:9px}
+.career-roles li{position:relative;padding-left:16px;font-size:.9rem;line-height:1.5;color:#1B1F24}
+.career-roles li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--blue)}
+.career-note{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem;line-height:1.55}
+.career-link{margin-top:24px}
+
 /* ---------- section head ---------- */
 .sec-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end;margin-bottom:clamp(28px,3.4vw,46px)}
 .sec-head .h2{grid-column:1/span 7}
@@ -571,6 +585,7 @@ body.no-scroll{overflow:hidden}
   .services-intro{grid-template-columns:1fr}
   .services-intro > div,.services-intro .h1,.services-intro .lede{grid-column:1/-1}
   .services-intro .lede{margin-top:16px}
+  .career-do,.career-roles{grid-column:1/-1}
   .profile-grid{grid-template-columns:1fr}
   .profile-copy,.profile-facts{grid-column:1/-1}
   .school-layout{grid-template-columns:1fr;gap:24px}
