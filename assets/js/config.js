@@ -21,8 +21,10 @@ window.WIXON_CONFIG = {
 
     email: "support@wixonstudy.org",
     address: "Noida, Uttar Pradesh, India",
-    websiteDisplay: "25xxxprincexxx25.github.io/wixon-study",
-    websiteHref: "https://25xxxprincexxx25.github.io/wixon-study/",
+    // Website row is hidden while this is empty. Set both lines once a real
+    // domain points at the site, e.g. "wixonstudy.org" + "https://wixonstudy.org".
+    websiteDisplay: "",
+    websiteHref: "",
 
     // Full address for the Google map embed. Empty = map stays a placeholder.
     mapQuery: "Noida, Uttar Pradesh, India"
