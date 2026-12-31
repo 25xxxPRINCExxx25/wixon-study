@@ -81,11 +81,18 @@
       } else if (key === "address") {
         el.textContent = CONTACT.address || "[Institute Address]";
       } else if (key === "website") {
-        el.textContent = CONTACT.websiteDisplay || "[Website URL]";
-        if (CONTACT.websiteHref) {
+        // The website row is optional: no display value or no href and the whole
+        // row (info card or footer item) disappears, instead of advertising the
+        // github.io address on a business site.
+        var hasSite = !isPlaceholder(CONTACT.websiteDisplay) && CONTACT.websiteHref;
+        if (hasSite) {
+          el.textContent = CONTACT.websiteDisplay;
           el.setAttribute("href", CONTACT.websiteHref);
           el.setAttribute("target", "_blank");
           el.setAttribute("rel", "noopener");
+        } else {
+          var row = el.closest("li, .info-card");
+          if (row) row.hidden = true;
         }
       }
     });
