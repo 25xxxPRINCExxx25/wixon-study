@@ -320,6 +320,12 @@ body.no-scroll{overflow:hidden}
 .footer-col ul{margin-top:15px;display:flex;flex-direction:column;gap:10px}
 .footer-col a,.footer-col li{font-size:.88rem;color:#454B52;transition:color .25s var(--ease)}
 .footer-col a:hover{color:var(--blue-2)}
+.footer-col--contact li{display:flex;align-items:flex-start;gap:7px}
+.footer-col--contact .f-ico{flex:0 0 auto;width:13px;height:13px;margin-top:3px;color:var(--faint)}
+.footer-col--contact .f-ico svg{width:13px;height:13px;display:block}
+/* the icon column comes out of the footer column's left inset, so the text
+   keeps its original position and the address never wraps */
+@media (min-width:1101px){.footer-col--contact ul{margin-left:-20px}}
 .footer-bottom{
   margin-top:clamp(32px,4vw,52px);border-top:1px solid var(--line);padding-block:22px;
   display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;
