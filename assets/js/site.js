@@ -150,16 +150,17 @@
   }
   hydrateContact();
 
-  /* ---------------- enquiry form ---------------- */
-  var form = $("#enquiryForm");
-  if (form) {
-    var schoolSel = $("#school");
-    var courseSel = $("#course");
-    var result = $("#formResult");
-    var preview = $("#resultPreview");
-    var copyState = $("#copyState");
+  /* ---------------- enquiry and application forms ---------------- */
+  function setupForm(form, opts) {
+    if (!form) return;
+    var schoolSel = form.querySelector('[name="school"]');
+    var courseSel = form.querySelector('[name="course"]');
+    var result = form.querySelector(".result");
+    var preview = form.querySelector(".preview");
+    var copyState = form.querySelector(".copy-state");
 
-    // schools
+    function slug(v) { return String(v).toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, ""); }
+
     if (schoolSel && SCHOOLS.length) {
       SCHOOLS.forEach(function (s) {
         var o = document.createElement("option");
@@ -178,6 +179,13 @@
       courseSel.appendChild(blank);
       var school = SCHOOLS.filter(function (s) { return s.id === schoolId; })[0];
       if (!school) return;
+      if (school.certification) {
+        var c = document.createElement("option");
+        c.value = school.certification.title;
+        c.textContent = school.certification.title + " (6 months, certificate)";
+        if (selected && selected === school.certification.title) c.selected = true;
+        courseSel.appendChild(c);
+      }
       school.courses.forEach(function (c) {
         var o = document.createElement("option");
         o.value = c;
@@ -190,27 +198,30 @@
       unsure.textContent = "Not sure yet";
       courseSel.appendChild(unsure);
     }
+
     if (schoolSel) {
       schoolSel.addEventListener("change", function () { fillCourses(schoolSel.value, null); });
     }
 
-    // prefill from ?school=…&course=…
+    // prefill from ?school=…&course=…  (school accepts an id, a number or a slug like "procurement")
     var params = new URLSearchParams(window.location.search);
     var qSchool = params.get("school");
     var qCourse = params.get("course");
-    if (qSchool && schoolSel) {
-      var match = SCHOOLS.filter(function (s) { return s.id === qSchool || s.num === qSchool; })[0];
-      if (match) {
-        schoolSel.value = match.id;
-        fillCourses(match.id, qCourse);
-      } else {
-        fillCourses("", null);
-      }
+    var match = null;
+    if (qSchool) {
+      var qs = slug(qSchool);
+      match = SCHOOLS.filter(function (s) {
+        return s.id === qSchool || s.num === qSchool || slug(s.navName).indexOf(qs) === 0;
+      })[0];
+    }
+    if (match && schoolSel) {
+      schoolSel.value = match.id;
+      fillCourses(match.id, qCourse);
     } else {
       fillCourses("", null);
     }
 
-    var rules = {
+    var allRules = {
       name: function (v) { return v.trim().length >= 2 ? "" : "Please enter your full name."; },
       mobile: function (v) {
         var digits = v.replace(/[^\d]/g, "");
@@ -226,8 +237,12 @@
       },
       school: function (v) { return v ? "" : "Choose the training school you are interested in."; },
       course: function (v) { return v ? "" : "Choose a course, or pick “Not sure yet”."; },
+      qualification: function (v) { return v ? "" : "Choose your highest qualification."; },
       mode: function (v) { return v ? "" : "Choose a preferred learning mode."; }
     };
+
+    var rules = {};
+    Object.keys(allRules).forEach(function (k) { if (form.elements[k]) rules[k] = allRules[k]; });
 
     function fieldWrap(el) { return el.closest(".field"); }
 
@@ -254,25 +269,19 @@
 
     function compose(d) {
       var school = SCHOOLS.filter(function (s) { return s.id === d.school; })[0];
-      var lines = [
-        "Enquiry — WIXON STUDY",
-        "",
-        "Name: " + d.name,
-        "Mobile: " + d.mobile,
-        "Email: " + d.email,
-        "Training school: " + (school ? school.name : d.school),
-        "Course: " + d.course,
-        "Preferred learning mode: " + d.mode
-      ];
+      var lines = [opts.title, ""];
+      opts.fields.forEach(function (f) {
+        var v = f.key === "school" ? (school ? school.name : d.school) : d[f.key];
+        if (v) lines.push(f.label + ": " + v);
+      });
       if (d.message) lines.push("", "Message: " + d.message);
       return lines.join("\n");
     }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var fields = $$("input, select, textarea", form).filter(function (el) { return rules[el.name]; });
       var ok = true;
-      fields.forEach(function (el) { if (!validateField(el)) ok = false; });
+      Object.keys(rules).forEach(function (k) { if (!validateField(form.elements[k])) ok = false; });
       if (!ok) {
         var bad = form.querySelector('[data-invalid="true"] input, [data-invalid="true"] select, [data-invalid="true"] textarea');
         if (bad) bad.focus();
@@ -280,23 +289,19 @@
         return;
       }
 
-      var d = {
-        name: form.name.value.trim(),
-        mobile: form.mobile.value.trim(),
-        email: form.email.value.trim(),
-        school: form.school.value,
-        course: form.course.value,
-        mode: form.mode.value,
-        message: form.message ? form.message.value.trim() : ""
-      };
+      var d = {};
+      Object.keys(rules).forEach(function (k) { d[k] = String(form.elements[k].value || "").trim(); });
+      d.message = form.elements.message ? form.elements.message.value.trim() : "";
+
       var text = compose(d);
       if (preview) preview.textContent = text;
 
       var canWhatsApp = !!CONTACT.phoneE164;
       var canEmail = !isPlaceholder(CONTACT.email);
-      var wa = $("#handoffWhatsApp");
-      var mail = $("#handoffEmail");
-      var hint = $("#handoffHint");
+      var wa = form.querySelector('[id="handoffWhatsApp"]');
+      var mail = form.querySelector('[id="handoffEmail"]');
+      var hint = form.querySelector('[id="handoffHint"]');
+      var subject = opts.subject + " (" + d.name + ")";
 
       if (wa) {
         if (canWhatsApp) {
@@ -311,14 +316,14 @@
       if (mail) {
         if (canEmail) {
           mail.hidden = false;
-          mail.setAttribute("href", "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent("Enquiry — WIXON STUDY (" + d.name + ")") + "&body=" + encodeURIComponent(text));
+          mail.setAttribute("href", "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text));
         } else {
           mail.hidden = true;
         }
       }
       if (hint) {
         hint.hidden = canWhatsApp || canEmail;
-        hint.textContent = "The academy's phone number and email are not set up on this site yet, so there is nowhere to send this from the page. Copy the enquiry above and send it to WIXON STUDY directly — nothing has been submitted.";
+        hint.textContent = "The academy's phone number and email are not set up on this site yet, so there is nowhere to send this from the page. Copy the " + opts.noun + " above and send it to WIXON STUDY directly. Nothing has been submitted.";
       }
       if (copyState) copyState.textContent = "";
       if (result) {
@@ -327,16 +332,11 @@
       }
     });
 
-    var copyBtn = $("#copyEnquiry");
+    var copyBtn = form.querySelector('[id="copyEnquiry"]');
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
         var text = preview ? preview.textContent : "";
         function done() { if (copyState) copyState.textContent = "Copied. Paste it into WhatsApp or an email."; }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done, fallback);
-        } else {
-          fallback();
-        }
         function fallback() {
           var ta = document.createElement("textarea");
           ta.value = text;
@@ -348,9 +348,43 @@
           try { document.execCommand("copy"); done(); } catch (err) { if (copyState) copyState.textContent = "Select the text above and copy it manually."; }
           document.body.removeChild(ta);
         }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
       });
     }
   }
+
+  setupForm(document.getElementById("enquiryForm"), {
+    title: "Enquiry — WIXON STUDY",
+    subject: "Enquiry — WIXON STUDY",
+    noun: "enquiry",
+    fields: [
+      { key: "name", label: "Name" },
+      { key: "mobile", label: "Mobile" },
+      { key: "email", label: "Email" },
+      { key: "school", label: "Training school" },
+      { key: "course", label: "Course" },
+      { key: "mode", label: "Preferred learning mode" }
+    ]
+  });
+
+  setupForm(document.getElementById("applyForm"), {
+    title: "Application — WIXON STUDY",
+    subject: "Application — WIXON STUDY",
+    noun: "application",
+    fields: [
+      { key: "name", label: "Name" },
+      { key: "mobile", label: "Mobile" },
+      { key: "email", label: "Email" },
+      { key: "school", label: "Training school" },
+      { key: "course", label: "Course" },
+      { key: "qualification", label: "Highest qualification" },
+      { key: "mode", label: "Preferred learning mode" }
+    ]
+  });
 
   /* ---------------- services jump nav ---------------- */
   var jump = $(".jump");
